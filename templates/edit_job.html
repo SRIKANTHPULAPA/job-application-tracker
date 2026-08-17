@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Job - Job Application Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="form-container">
+
+
+        <div class="form-header">
+
+            <a href="/" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>
+                Edit Job Application
+            </h1>
+
+            <p>
+                Update your application details.
+            </p>
+
+        </div>
+
+
+        <form
+            action="/edit/{{ job['id'] }}"
+            method="POST"
+            class="job-form"
+        >
+
+
+            <!-- JOB DETAILS -->
+
+            <h2 class="form-section-title">
+                Job Details
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="company">
+                        Company Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value="{{ job['company'] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Job Role *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="role"
+                        name="role"
+                        value="{{ job['role'] }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ job['location'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="job_url">
+                        Job URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="job_url"
+                        name="job_url"
+                        value="{{ job['job_url'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="applied_date">
+                        Applied Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="applied_date"
+                        name="applied_date"
+                        value="{{ job['applied_date'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Application Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                    >
+
+                        <option value="Wishlist"
+                            {% if job['status'] == 'Wishlist' %}selected{% endif %}>
+                            Wishlist
+                        </option>
+
+                        <option value="Applied"
+                            {% if job['status'] == 'Applied' %}selected{% endif %}>
+                            Applied
+                        </option>
+
+                        <option value="Online Assessment"
+                            {% if job['status'] == 'Online Assessment' %}selected{% endif %}>
+                            Online Assessment
+                        </option>
+
+                        <option value="Interview"
+                            {% if job['status'] == 'Interview' %}selected{% endif %}>
+                            Interview
+                        </option>
+
+                        <option value="Offer"
+                            {% if job['status'] == 'Offer' %}selected{% endif %}>
+                            Offer
+                        </option>
+
+                        <option value="Rejected"
+                            {% if job['status'] == 'Rejected' %}selected{% endif %}>
+                            Rejected
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="salary">
+                        Salary / Package
+                    </label>
+
+                    <input
+                        type="text"
+                        id="salary"
+                        name="salary"
+                        value="{{ job['salary'] or '' }}"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- INTERVIEW -->
+
+            <h2 class="form-section-title">
+                Interview Details
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="interview_date">
+                        Interview Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="interview_date"
+                        name="interview_date"
+                        value="{{ job['interview_date'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="interview_round">
+                        Interview Round
+                    </label>
+
+                    <select
+                        id="interview_round"
+                        name="interview_round"
+                    >
+
+                        <option value="">
+                            Select Round
+                        </option>
+
+                        <option value="Online Assessment"
+                            {% if job['interview_round'] == 'Online Assessment' %}selected{% endif %}>
+                            Online Assessment
+                        </option>
+
+                        <option value="Technical Round"
+                            {% if job['interview_round'] == 'Technical Round' %}selected{% endif %}>
+                            Technical Round
+                        </option>
+
+                        <option value="Coding Round"
+                            {% if job['interview_round'] == 'Coding Round' %}selected{% endif %}>
+                            Coding Round
+                        </option>
+
+                        <option value="HR Round"
+                            {% if job['interview_round'] == 'HR Round' %}selected{% endif %}>
+                            HR Round
+                        </option>
+
+                        <option value="Managerial Round"
+                            {% if job['interview_round'] == 'Managerial Round' %}selected{% endif %}>
+                            Managerial Round
+                        </option>
+
+                        <option value="Final Round"
+                            {% if job['interview_round'] == 'Final Round' %}selected{% endif %}>
+                            Final Round
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-group notes-group">
+
+                <label for="interview_notes">
+                    Interview Notes
+                </label>
+
+                <textarea
+                    id="interview_notes"
+                    name="interview_notes"
+                    rows="5"
+                >{{ job['interview_notes'] or '' }}</textarea>
+
+            </div>
+
+
+            <!-- FOLLOW UP -->
+
+            <h2 class="form-section-title">
+                Follow-up
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="follow_up_date">
+                        Follow-up Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="follow_up_date"
+                        name="follow_up_date"
+                        value="{{ job['follow_up_date'] or '' }}"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="follow_up_status">
+                        Follow-up Status
+                    </label>
+
+                    <select
+                        id="follow_up_status"
+                        name="follow_up_status"
+                    >
+
+                        <option value="">
+                            Select Status
+                        </option>
+
+                        <option value="Not Required"
+                            {% if job['follow_up_status'] == 'Not Required' %}selected{% endif %}>
+                            Not Required
+                        </option>
+
+                        <option value="Pending"
+                            {% if job['follow_up_status'] == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
+
+                        <option value="Completed"
+                            {% if job['follow_up_status'] == 'Completed' %}selected{% endif %}>
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <h2 class="form-section-title">
+                Additional Notes
+            </h2>
+
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    rows="5"
+                >{{ job['notes'] or '' }}</textarea>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <a
+                    href="/"
+                    class="cancel-button"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

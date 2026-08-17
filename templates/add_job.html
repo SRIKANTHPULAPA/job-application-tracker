@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Job - Job Application Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="form-container">
+
+        <div class="form-header">
+
+            <a href="/" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>Add Job Application</h1>
+
+            <p>
+                Enter the details of the job application.
+            </p>
+
+        </div>
+
+
+        <form
+            action="/add"
+            method="POST"
+            class="job-form"
+        >
+
+
+            <!-- ============================= -->
+            <!-- BASIC JOB DETAILS -->
+            <!-- ============================= -->
+
+            <h2 class="form-section-title">
+                Job Details
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="company">
+                        Company Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="e.g. TCS"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Job Role *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="role"
+                        name="role"
+                        placeholder="e.g. Software Engineer"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        placeholder="e.g. Hyderabad"
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="job_url">
+                        Job URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="job_url"
+                        name="job_url"
+                        placeholder="https://company.com/job"
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="applied_date">
+                        Applied Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="applied_date"
+                        name="applied_date"
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="status">
+                        Application Status
+                    </label>
+
+                    <select
+                        id="status"
+                        name="status"
+                    >
+
+                        <option value="Wishlist">
+                            Wishlist
+                        </option>
+
+                        <option value="Applied" selected>
+                            Applied
+                        </option>
+
+                        <option value="Online Assessment">
+                            Online Assessment
+                        </option>
+
+                        <option value="Interview">
+                            Interview
+                        </option>
+
+                        <option value="Offer">
+                            Offer
+                        </option>
+
+                        <option value="Rejected">
+                            Rejected
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="salary">
+                        Salary / Package
+                    </label>
+
+                    <input
+                        type="text"
+                        id="salary"
+                        name="salary"
+                        placeholder="e.g. 6 LPA"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- INTERVIEW DETAILS -->
+            <!-- ============================= -->
+
+            <h2 class="form-section-title">
+                Interview Details
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="interview_date">
+                        Interview Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="interview_date"
+                        name="interview_date"
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="interview_round">
+                        Interview Round
+                    </label>
+
+                    <select
+                        id="interview_round"
+                        name="interview_round"
+                    >
+
+                        <option value="">
+                            Select Round
+                        </option>
+
+                        <option value="Online Assessment">
+                            Online Assessment
+                        </option>
+
+                        <option value="Technical Round">
+                            Technical Round
+                        </option>
+
+                        <option value="Coding Round">
+                            Coding Round
+                        </option>
+
+                        <option value="HR Round">
+                            HR Round
+                        </option>
+
+                        <option value="Managerial Round">
+                            Managerial Round
+                        </option>
+
+                        <option value="Final Round">
+                            Final Round
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="form-group notes-group">
+
+                <label for="interview_notes">
+                    Interview Notes
+                </label>
+
+                <textarea
+                    id="interview_notes"
+                    name="interview_notes"
+                    rows="5"
+                    placeholder="Add interview questions, preparation notes, feedback, etc."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- FOLLOW-UP DETAILS -->
+            <!-- ============================= -->
+
+            <h2 class="form-section-title">
+                Follow-up
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="follow_up_date">
+                        Follow-up Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="follow_up_date"
+                        name="follow_up_date"
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="follow_up_status">
+                        Follow-up Status
+                    </label>
+
+                    <select
+                        id="follow_up_status"
+                        name="follow_up_status"
+                    >
+
+                        <option value="">
+                            Select Status
+                        </option>
+
+                        <option value="Not Required">
+                            Not Required
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- GENERAL NOTES -->
+            <!-- ============================= -->
+
+            <h2 class="form-section-title">
+                Additional Notes
+            </h2>
+
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    rows="5"
+                    placeholder="Add any additional information..."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- BUTTONS -->
+            <!-- ============================= -->
+
+            <div class="form-actions">
+
+                <a
+                    href="/"
+                    class="cancel-button"
+                >
+                    Cancel
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="save-button"
+                >
+                    Add Job
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

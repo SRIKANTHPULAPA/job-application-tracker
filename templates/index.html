@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Application Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- ============================= -->
+        <!-- HEADER -->
+        <!-- ============================= -->
+
+        <header>
+
+            <div>
+
+                <h1>Job Application Tracker</h1>
+
+                <p>
+                    Track and manage all your job applications in one place.
+                </p>
+
+            </div>
+
+
+            <a href="/add" class="add-button">
+                + Add Job
+            </a>
+
+            <a href="/logout" class="logout-button">
+    Logout
+</a>
+
+        </header>
+
+
+
+        <!-- ============================= -->
+        <!-- STATISTICS -->
+        <!-- ============================= -->
+
+        <div class="stats">
+
+
+            <div class="stat-card">
+
+                <h3>Total Applications</h3>
+
+                <p>
+                    {{ total }}
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>Applied</h3>
+
+                <p>
+                    {{ analytics["Applied"] }}
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>Interviews</h3>
+
+                <p>
+                    {{ analytics["Interview"] }}
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>Offers</h3>
+
+                <p>
+                    {{ analytics["Offer"] }}
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ============================= -->
+        <!-- ANALYTICS -->
+        <!-- ============================= -->
+
+        <section class="analytics-section">
+
+
+            <div class="analytics-header">
+
+                <h2>
+                    Application Analytics
+                </h2>
+
+                <p>
+                    Overview of your job application progress.
+                </p>
+
+            </div>
+
+
+
+            <div class="analytics-grid">
+
+
+                <!-- STATUS CHART -->
+
+                <div class="chart-card">
+
+                    <h3>
+                        Applications by Status
+                    </h3>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="statusChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SUMMARY -->
+
+                <div class="chart-card">
+
+                    <h3>
+                        Application Summary
+                    </h3>
+
+
+                    <div class="summary">
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Total Applications
+                            </span>
+
+                            <strong>
+                                {{ total }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Wishlist
+                            </span>
+
+                            <strong>
+                                {{ analytics["Wishlist"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Applied
+                            </span>
+
+                            <strong>
+                                {{ analytics["Applied"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Online Assessment
+                            </span>
+
+                            <strong>
+                                {{ analytics["Online Assessment"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Interviews
+                            </span>
+
+                            <strong>
+                                {{ analytics["Interview"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Offers
+                            </span>
+
+                            <strong>
+                                {{ analytics["Offer"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Rejected
+                            </span>
+
+                            <strong>
+                                {{ analytics["Rejected"] }}
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="summary-item">
+
+                            <span>
+                                Interview Rate
+                            </span>
+
+                            <strong>
+                                {{ interview_rate }}%
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- APPLICATIONS -->
+        <!-- ============================= -->
+
+        <section class="applications">
+
+
+            <div class="section-header">
+
+                <h2>
+                    My Applications
+                </h2>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- SEARCH & FILTER -->
+            <!-- ============================= -->
+
+            <div class="filters">
+
+
+                <form
+                    method="GET"
+                    action="/"
+                    class="filter-form"
+                >
+
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search company or role..."
+                        value="{{ search }}"
+                    >
+
+
+
+                    <select name="status">
+
+
+                        <option value="">
+                            All Status
+                        </option>
+
+
+                        <option
+                            value="Wishlist"
+                            {% if status == "Wishlist" %}selected{% endif %}
+                        >
+                            Wishlist
+                        </option>
+
+
+                        <option
+                            value="Applied"
+                            {% if status == "Applied" %}selected{% endif %}
+                        >
+                            Applied
+                        </option>
+
+
+                        <option
+                            value="Online Assessment"
+                            {% if status == "Online Assessment" %}selected{% endif %}
+                        >
+                            Online Assessment
+                        </option>
+
+
+                        <option
+                            value="Interview"
+                            {% if status == "Interview" %}selected{% endif %}
+                        >
+                            Interview
+                        </option>
+
+
+                        <option
+                            value="Offer"
+                            {% if status == "Offer" %}selected{% endif %}
+                        >
+                            Offer
+                        </option>
+
+
+                        <option
+                            value="Rejected"
+                            {% if status == "Rejected" %}selected{% endif %}
+                        >
+                            Rejected
+                        </option>
+
+
+                    </select>
+
+
+
+                    <button
+                        type="submit"
+                        class="filter-button"
+                    >
+                        Search
+                    </button>
+
+
+
+                    <a
+                        href="/"
+                        class="clear-button"
+                    >
+                        Clear
+                    </a>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- APPLICATION TABLE -->
+            <!-- ============================= -->
+
+            {% if jobs %}
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Company
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Applied Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% for job in jobs %}
+
+
+                        <tr>
+
+
+                            <td>
+                                {{ job["company"] }}
+                            </td>
+
+
+                            <td>
+                                {{ job["role"] }}
+                            </td>
+
+
+                            <td>
+                                {{ job["location"] }}
+                            </td>
+
+
+                            <td>
+                                {{ job["applied_date"] }}
+                            </td>
+
+
+                            <td>
+
+                                <span class="status">
+
+                                    {{ job["status"] }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+    href="/job/{{ job['id'] }}"
+    class="view-button"
+>
+    View
+</a>
+
+
+                                <!-- EDIT -->
+
+                                <a
+                                    href="/edit/{{ job['id'] }}"
+                                    class="edit-button"
+                                >
+                                    Edit
+                                </a>
+
+
+
+                                <!-- DELETE -->
+
+                                <form
+                                    action="/delete/{{ job['id'] }}"
+                                    method="POST"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this application?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="delete-button"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- ============================= -->
+            <!-- EMPTY STATE -->
+            <!-- ============================= -->
+
+            <div class="empty-state">
+
+
+                <h3>
+                    No applications found
+                </h3>
+
+
+                <p>
+                    Start tracking your job applications by adding your first job.
+                </p>
+
+
+                <a
+                    href="/add"
+                    class="add-button"
+                >
+                    + Add Your First Job
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- CHART JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script>
+
+        const statusData = [
+
+            {{ analytics["Wishlist"]}},
+
+            {{ analytics["Applied"]}},
+
+            {{ analytics["Online Assessment"]}},
+
+            {{ analytics["Interview"]}},
+
+            {{ analytics["Offer"]}},
+
+            {{ analytics["Rejected"]}}
+
+        ];
+
+
+        const statusChart =
+            document.getElementById("statusChart");
+
+
+        new Chart(statusChart, {
+
+            type: "doughnut",
+
+
+            data: {
+
+                labels: [
+
+                    "Wishlist",
+                    "Applied",
+                    "Online Assessment",
+                    "Interview",
+                    "Offer",
+                    "Rejected"
+
+                ],
+
+
+                datasets: [
+
+                    {
+
+                        data: statusData
+
+                    }
+
+                ]
+
+            },
+
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
